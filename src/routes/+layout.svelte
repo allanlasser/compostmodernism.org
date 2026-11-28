@@ -1,5 +1,6 @@
 <script lang="ts">
   import SignOut from '$lib/components/admin/SignOut.svelte';
+  import Pencil from '@lucide/svelte/icons/pencil';
 	import '../app.css';
 	import type { Snippet } from 'svelte';
 
@@ -19,7 +20,7 @@
 		</p>
     {#if data?.admin}
       <div class="admin-links">
-        <a href="/admin">Admin</a>
+        <a href="/admin" title="Admin"><Pencil size={14} /></a>
         <SignOut />
       </div>
     {:else}
@@ -65,7 +66,7 @@
 		text-decoration-color: transparent;
 		white-space: nowrap;
 		&:hover {
-			text-decoration-color: var(--color-ink-soft);
+			text-decoration-color: var(--color-border);
 		}
 	}
 
