@@ -16,9 +16,10 @@ describe('SignOut', () => {
 		const locationStub = { href: '/admin' };
 		vi.stubGlobal('location', locationStub);
 
-		const { getByRole } = render(SignOut);
+		const { getByRole, container } = render(SignOut);
 		await fireEvent.click(getByRole('button', { name: 'Sign out' }));
 
+		expect(container.querySelector('svg.lucide-log-out')).not.toBeNull();
 		expect(fetchMock).toHaveBeenCalledWith('/api/session', { method: 'DELETE' });
 		expect(locationStub.href).toBe('/');
 	});

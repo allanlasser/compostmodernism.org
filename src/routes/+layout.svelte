@@ -75,6 +75,7 @@
     display: flex;
     flex-wrap: wrap;
     align-self: baseline;
+    align-items: baseline;
     gap: 1em;
     font-style: italic;
     font-size: var(--size-meta);

@@ -1,4 +1,6 @@
 <script lang="ts">
+	import LogOutIcon from '@lucide/svelte/icons/log-out';
+
 	let signingOut = $state(false);
 
 	async function signOut() {
@@ -8,8 +10,14 @@
 	}
 </script>
 
-<button type="button" onclick={signOut} disabled={signingOut}>
-  {signingOut ? 'Signing out…' : 'Sign out'}
+<button
+  type="button"
+  onclick={signOut}
+  disabled={signingOut}
+  aria-label={signingOut ? 'Signing out' : 'Sign out'}
+  title="Sign out"
+>
+  <LogOutIcon size={14} />
 </button>
 
 <style>
@@ -21,10 +29,11 @@
 		padding: 0;
 		cursor: pointer;
 		color: var(--color-ink-soft);
+		display: inline-flex;
+		vertical-align: middle;
 	}
 
 	button:hover:not(:disabled) {
 		color: var(--color-ink);
-		text-decoration: underline;
 	}
 </style>
