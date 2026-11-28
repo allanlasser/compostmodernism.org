@@ -1739,6 +1739,47 @@ Untitled rows in the admin table showed raw markdown (`![](https://…)`,
 
 ---
 
+## Phase 26 — Atom and JSON Feeds
+
+The `feed` library that builds the RSS 2.0 feed also renders Atom 1.0
+(`.atom1()`) and JSON Feed 1 (`.json1()`) from the same `Feed` object. The
+old allanlasser.com site published all three at `/feeds/{rss.xml,atom.xml,feed.json}`;
+this phase restores the last two here.
+
+### Design decisions (locked before coding)
+
+- **One builder, three serializers.** Feed construction moves from
+  `feeds/posts.xml/+server.ts` into `src/lib/feed.ts` (`buildFeed(posts, siteUrl): Feed`).
+  The RSS route keeps its `_buildFeed(...)` string helper as a thin wrapper, so
+  the Phase 15 tests stay untouched and act as the refactor safety net.
+- **Paths match the old site:** `/feeds/atom.xml` and `/feeds/feed.json`. RSS
+  stays at `/feeds/posts.xml`.
+- **Same items everywhere:** full-text content, link posts point `<link>`/`url`
+  at the external URL while the entry id is the canonical permalink.
+- **Discovery:** `app.html` advertises all three with `rel="alternate"`. The
+  visible footer link stays RSS-only.
+
+### Red → Green cycles
+
+```
+26.1 refactor: buildFeed lives in $lib/feed; posts.xml tests stay green
+26.2 GET /feeds/atom.xml → 200, application/atom+xml; charset=utf-8, <feed> skeleton
+26.3 atom: titled post → link href is permalink; link post → external link, permalink id
+26.4 atom: full-text HTML content; empty list is a valid feed
+26.5 GET /feeds/feed.json → 200, application/feed+json; charset=utf-8, JSON Feed version
+26.6 json: items carry id (permalink), url (external for link posts), content_html, date_published
+26.7 json: empty list → items: []
+26.8 feedLinks advertises all three formats
+```
+
+### Checkpoint 26
+
+- [x] `npm test` and `npm run check` green
+- [ ] Manual pass: `/feeds/atom.xml` and `/feeds/feed.json` load and validate in a feed reader
+- [x] README (Stack, layout, API table) updated
+
+---
+
 ## Deferred Follow-ups
 
 Items punted from earlier phases. Address before final deploy unless noted.

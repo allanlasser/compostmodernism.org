@@ -22,7 +22,7 @@ This file is the architectural overview — what the running app actually is.
 | Object storage | Cloudflare R2 via `@aws-sdk/client-s3` (images + nightly archive mirror) |
 | Markdown | `marked` (rendered server-side at request time) |
 | Short IDs | `sqids` — reversible, hash-like tokens for `/p/[token]` short URLs |
-| RSS | `feed` — full-text RSS 2.0 at `/feeds/posts.xml` |
+| Feeds | `feed` — full-text RSS 2.0 (`/feeds/posts.xml`), Atom 1.0 (`/feeds/atom.xml`), JSON Feed (`/feeds/feed.json`) |
 | Validation | `zod` `safeParse` on every API route |
 | Tests | `vitest` + `@testing-library/svelte` + `happy-dom`, 150+ tests across the codebase |
 | Runtime | Node 22 (`node:22-alpine` in both Docker stages; CI uses the same major) |
@@ -42,6 +42,7 @@ This file is the architectural overview — what the running app actually is.
 │   │   ├── shortid.ts       # Sqids encode/decode for short post tokens
 │   │   ├── shortid-freeze.ts # Freezes current tokens into shortlink_redirects (migration tool)
 │   │   ├── markdown.ts      # marked wrapper used by feed + post pages
+│   │   ├── feed.ts          # buildFeed(): one `feed` Feed object, serialized as RSS / Atom / JSON
 │   │   ├── portable-text.ts # Sanity Portable Text → markdown (used only by the import script)
 │   │   ├── social.ts        # Open Graph / Twitter Card values for posts and site pages
 │   │   ├── auth.ts          # timing-safe Bearer token + session cookie check
@@ -56,6 +57,8 @@ This file is the architectural overview — what the running app actually is.
 │   │   ├── tag/[slug]/                    # Tag feed
 │   │   ├── admin/                         # Login, posts table + new/edit pages, images table
 │   │   ├── feeds/posts.xml/+server.ts     # GET — RSS 2.0 (full-text)
+│   │   ├── feeds/atom.xml/+server.ts      # GET — Atom 1.0 (full-text)
+│   │   ├── feeds/feed.json/+server.ts     # GET — JSON Feed (full-text)
 │   │   └── api/
 │   │       ├── post/+server.ts            # POST  — create
 │   │       ├── post/[slug]/+server.ts     # PATCH — edit
@@ -409,6 +412,18 @@ survives renames, while clicking through still goes to the source.
 The site origin used to build absolute URLs is `$SITE_URL` (defaulting to
 `https://compostmodernism.org`). Discoverable from any page via
 `<link rel="alternate" type="application/rss+xml">` in `app.html`.
+
+### `GET /feeds/atom.xml` and `GET /feeds/feed.json`
+
+The same posts as `/feeds/posts.xml`, serialized as Atom 1.0
+(`application/atom+xml`) and JSON Feed (`application/feed+json`). All three are
+built from one `Feed` object in `src/lib/feed.ts`, so entries, permalinks, and
+link-post behavior are identical; only the serialization differs. Both are
+advertised with `rel="alternate"` in `app.html`.
+
+| Status | Body | Condition |
+|--------|------|-----------|
+| 200 | Atom / JSON Feed body | Always |
 
 ## Admin UI
 
