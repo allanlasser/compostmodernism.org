@@ -48,13 +48,13 @@ describe('single-post page', () => {
 		expect(link.getAttribute('target')).toBe('_blank');
 	});
 
-	it('titled post → heading without an external link', () => {
+	it('titled post → heading links to the permalink', () => {
 		const { container } = render(Page, {
 			props: { data: { siteUrl: SITE, post: post({ title: 'Hello' }) } }
 		});
 		const h2 = container.querySelector('.post--titled h2');
 		expect(h2?.textContent?.trim()).toBe('Hello');
-		expect(h2?.querySelector('a')).toBeNull();
+		expect(h2?.querySelector('a')?.getAttribute('href')).toBe(post({ title: 'Hello' }).permalink);
 	});
 
 	it('plain post → no heading', () => {

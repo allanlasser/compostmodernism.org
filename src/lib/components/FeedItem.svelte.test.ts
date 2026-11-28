@@ -35,13 +35,13 @@ describe('FeedItem', () => {
 		expect(link.querySelector('.link-marker svg.lucide-external-link')).not.toBeNull();
 	});
 
-	it('titled post: heading without an external link', () => {
+	it('titled post: heading links to the permalink', () => {
 		const { container } = render(FeedItem, {
 			props: { item: item({ title: 'Hello', url: null }) }
 		});
 		const h2 = container.querySelector('.post--titled h2');
 		expect(h2?.textContent?.trim()).toBe('Hello');
-		expect(h2?.querySelector('a')).toBeNull();
+		expect(h2?.querySelector('a')?.getAttribute('href')).toBe('/2026/01/15/hello');
 	});
 
 	it('plain post: no heading, body only', () => {

@@ -71,7 +71,7 @@
             {post.title}<span class="link-marker" aria-hidden="true"><ExternalLinkIcon size="0.7em" /></span>
           </a>
         {:else}
-          {post.title}
+          <a href={post.permalink}>{post.title}</a>
         {/if}
       </h2>
     {/if}
