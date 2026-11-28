@@ -32,7 +32,7 @@ describe('FeedItem', () => {
 		expect(link.getAttribute('href')).toBe('https://daringfireball.net');
 		expect(link.getAttribute('target')).toBe('_blank');
 		expect(link.getAttribute('rel')).toContain('noopener');
-		expect(link.querySelector('.link-marker')?.textContent).toBe('➻');
+		expect(link.querySelector('.link-marker svg.lucide-external-link')).not.toBeNull();
 	});
 
 	it('titled post: heading without an external link', () => {

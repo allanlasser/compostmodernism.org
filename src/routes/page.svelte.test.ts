@@ -48,7 +48,7 @@ describe('feed page', () => {
 		expect(link.getAttribute('href')).toBe('https://daringfireball.net');
 		expect(link.getAttribute('target')).toBe('_blank');
 		expect(link.getAttribute('rel')).toContain('noopener');
-		expect(container.querySelector('.post--link h2 a .link-marker')?.textContent).toBe('➻');
+		expect(container.querySelector('.post--link h2 a .link-marker svg.lucide-external-link')).not.toBeNull();
 	});
 
 	it('titled post — h2 with no external link', () => {

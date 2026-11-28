@@ -3,6 +3,7 @@
 	import Dateline from './Dateline.svelte';
 	import TagList from './TagList.svelte';
 	import Lightbox from './Lightbox.svelte';
+	import ExternalLinkIcon from '@lucide/svelte/icons/external-link';
 	import { renderMarkdown } from '$lib/markdown';
   import type { Post } from '$lib/types';
 
@@ -67,7 +68,7 @@
       <h2>
         {#if post.url}
           <a href={post.url} target="_blank" rel="noopener noreferrer">
-            {post.title} <span class="link-marker" aria-hidden="true">➻</span>
+            {post.title}<span class="link-marker" aria-hidden="true"><ExternalLinkIcon size="0.7em" /></span>
           </a>
         {:else}
           {post.title}
@@ -236,6 +237,7 @@
 
 	.post--link .link-marker {
 		color: var(--color-ink-soft);
+		margin-inline-start: 0.3em;
 	}
 
 	.rail {
