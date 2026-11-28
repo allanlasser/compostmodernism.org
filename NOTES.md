@@ -5,6 +5,27 @@ entries go on top.
 
 ---
 
+## Never open `posts.db` from the host while the container is up: the WAL is split
+
+`docker-compose.yml` bind-mounts only `./posts.db`, not its directory. SQLite in
+WAL mode keeps `posts.db-wal` and `posts.db-shm` beside the database file, so the
+container's WAL lives in its own `/app` and the host's `posts.db-wal` is a
+separate file next to the same main-file inode. The app's recent writes sit in
+the container's WAL (checkpointed only occasionally); the host sees only the
+main file, so a read from the host is stale and a write from the host is
+invisible to the app. Worse, two WALs now point at one main file, and the next
+container checkpoint can leave the host WAL to be replayed over the new pages.
+
+I hit this fixing a link with `ssh cornhill` + Python: the `UPDATE` "succeeded",
+the page kept serving the old link, and the backup taken the same way was two
+days behind (82 posts vs 83 live). Do all reads and writes through the container
+instead, e.g. `docker exec compostmodernism node -e` with `better-sqlite3`, and
+take backups with its `.backup()` API (`docker cp` the result out). If a host-side
+`posts.db-wal`/`-shm` has appeared, move it aside rather than deleting; the
+container doesn't use it.
+
+---
+
 ## Recreating a container whose bind-mounted file is missing makes Docker create a directory
 
 During the cornhill cutover, the gateway bind-mounts
