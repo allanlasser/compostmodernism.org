@@ -140,6 +140,12 @@ exports[`root layout > matches the header snapshot for visitors 1`] = `
     </a>
   </p>
    
+  <p
+    class="subscribe-label svelte-12qhfyh"
+  >
+    Subscribe
+  </p>
+   
   <div
     class="subscribe-links svelte-12qhfyh"
   >
