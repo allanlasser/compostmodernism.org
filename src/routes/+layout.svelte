@@ -24,6 +24,7 @@
         <SignOut />
       </div>
     {:else}
+      <p class="subscribe-label">Subscribe</p>
       <div class="subscribe-links">
         <a href="https://buttondown.com/compostmodernism">Newsletter</a>
         <a href="/feeds/posts.xml">RSS</a>
@@ -48,7 +49,7 @@
 		display: grid;
 		grid-template-columns: 1fr var(--space-rail);
 		grid-template-areas:
-			'title .'
+			'title subscribe'
 			'byline links';
 		align-items: baseline;
 		gap: 0 var(--space-gap);
@@ -81,6 +82,12 @@
     font-style: italic;
     font-size: var(--size-meta);
     color: var(--color-ink-soft);
+  }
+
+  .subscribe-label {
+    grid-area: subscribe;
+    margin: 0;
+    font-size: var(--size-meta);
   }
 
 	.byline {
@@ -118,19 +125,23 @@
 		.site-header {
 			grid-template-columns: 1fr auto;
 			grid-template-areas:
-				'title title'
+				'title subscribe'
 				'byline links';
 			column-gap: var(--space-stack);
 		}
 	}
 
-	@media (max-width: 270px) {
+	@media (max-width: 380px) {
 		.site-header {
 			grid-template-columns: 1fr;
 			grid-template-areas:
 				'title'
 				'byline'
+        'subscribe'
 				'links';
 		}
+    .subscribe-label {
+      margin-top: var(--space-stack);
+    }
 	}
 </style>
