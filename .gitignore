@@ -28,9 +28,7 @@ storybook-static
 
 # Local db + coverage
 posts.db
-posts.db-journal
-posts.db-shm
-posts.db-wal
+posts.db*
 coverage/
 
 # Local backups — markdown export of all posts, persisted via bind mount
