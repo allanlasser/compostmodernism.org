@@ -46,6 +46,16 @@ describe('FeedItem', () => {
 		expect(single.container.querySelector('h2')).toBeNull();
 	});
 
+	it('link post: the marker is bound to the last word so it never wraps alone', () => {
+		const { container } = render(FeedItem, {
+			props: { item: item({ title: 'How much plastic waste', url: 'https://example.com' }) }
+		});
+		const tail = container.querySelector('h2 a .link-tail') as HTMLElement;
+		expect(tail.textContent?.trim()).toBe('waste');
+		expect(tail.querySelector('.link-marker')).not.toBeNull();
+		expect(container.querySelector('h2 a')?.textContent?.trim()).toBe('How much plastic waste');
+	});
+
 	it('titles use smart quotes', () => {
 		const { container } = render(FeedItem, {
 			props: { item: item({ title: "Don't panic" }) }

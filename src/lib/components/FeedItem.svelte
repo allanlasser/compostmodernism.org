@@ -17,6 +17,10 @@
 
 	let post = $state<Post>(untrack(() => ({ ...item, tags: [...item.tags] })));
 	let title = $derived(post.title ? smartTitle(post.title) : null);
+	let titleParts = $derived.by(() => {
+		const i = (title ?? '').lastIndexOf(' ');
+		return i < 0 ? ['', title ?? ''] : [title!.slice(0, i + 1), title!.slice(i + 1)];
+	});
 	let bodyHtml = $derived(renderMarkdown(post.body));
 
 	type LightboxState = {
@@ -70,7 +74,7 @@
       <svelte:element this={`h${titleLevel}`}>
         {#if post.url}
           <a href={post.url} target="_blank" rel="noopener noreferrer">
-            {title}<span class="link-marker" aria-hidden="true"><ExternalLinkIcon size="0.7em" /></span>
+            {titleParts[0]}<span class="link-tail">{titleParts[1]}<span class="link-marker" aria-hidden="true"><ExternalLinkIcon size="0.7em" /></span></span>
           </a>
         {:else}
           <a href={post.permalink}>{title}</a>
@@ -261,6 +265,10 @@
     font-size: 1.8em;
     line-height: 1.3;
   }
+
+	.post--link .link-tail {
+		white-space: nowrap;
+	}
 
 	.post--link .link-marker {
 		color: var(--color-ink-soft);
