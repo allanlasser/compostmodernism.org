@@ -19,6 +19,7 @@ function item(over: Partial<Post> = {}): Post {
 		date: Date.UTC(2026, 0, 15),
 		tags: [{ name: 'food', slug: 'food' }],
 		permalink: '/2026/01/15/hello',
+		shortlink: 'https://cmpst.org/p/x',
 		...over
 	};
 }
@@ -32,16 +33,43 @@ describe('FeedItem', () => {
 		expect(link.getAttribute('href')).toBe('https://daringfireball.net');
 		expect(link.getAttribute('target')).toBe('_blank');
 		expect(link.getAttribute('rel')).toContain('noopener');
-		expect(link.querySelector('.link-marker')?.textContent).toBe('➻');
+		expect(link.querySelector('.link-marker svg.lucide-external-link')).not.toBeNull();
 	});
 
-	it('titled post: heading without an external link', () => {
+	it('title renders as h2 by default and h1 when titleLevel is 1', () => {
+		const feed = render(FeedItem, { props: { item: item() } });
+		expect(feed.container.querySelector('h2')).not.toBeNull();
+		expect(feed.container.querySelector('h1')).toBeNull();
+		cleanup();
+		const single = render(FeedItem, { props: { item: item(), titleLevel: 1 } });
+		expect(single.container.querySelector('h1')?.textContent?.trim()).toBe('Hello');
+		expect(single.container.querySelector('h2')).toBeNull();
+	});
+
+	it('link post: the marker is bound to the last word so it never wraps alone', () => {
+		const { container } = render(FeedItem, {
+			props: { item: item({ title: 'How much plastic waste', url: 'https://example.com' }) }
+		});
+		const tail = container.querySelector('h2 a .link-tail') as HTMLElement;
+		expect(tail.textContent?.trim()).toBe('waste');
+		expect(tail.querySelector('.link-marker')).not.toBeNull();
+		expect(container.querySelector('h2 a')?.textContent?.trim()).toBe('How much plastic waste');
+	});
+
+	it('titles use smart quotes', () => {
+		const { container } = render(FeedItem, {
+			props: { item: item({ title: "Don't panic" }) }
+		});
+		expect(container.querySelector('h2')?.textContent?.trim()).toBe('Don\u2019t panic');
+	});
+
+	it('titled post: heading links to the permalink', () => {
 		const { container } = render(FeedItem, {
 			props: { item: item({ title: 'Hello', url: null }) }
 		});
 		const h2 = container.querySelector('.post--titled h2');
 		expect(h2?.textContent?.trim()).toBe('Hello');
-		expect(h2?.querySelector('a')).toBeNull();
+		expect(h2?.querySelector('a')?.getAttribute('href')).toBe('/2026/01/15/hello');
 	});
 
 	it('plain post: no heading, body only', () => {

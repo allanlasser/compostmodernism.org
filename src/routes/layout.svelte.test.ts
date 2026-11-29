@@ -16,7 +16,8 @@ describe('root layout', () => {
 		});
 		const link = container.querySelector('a[href="/admin"]') as HTMLAnchorElement;
 		expect(link).not.toBeNull();
-		expect(link.textContent?.trim()).toBe('Admin');
+		expect(link.getAttribute('title')).toBe('Admin');
+		expect(link.querySelector('svg.lucide-pencil')).not.toBeNull();
 	});
 
 	it('renders newsletter and RSS subscribe links', () => {

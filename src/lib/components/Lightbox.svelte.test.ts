@@ -171,7 +171,7 @@ describe('Lightbox', () => {
 				props: defaults({ sourceEl: imgs[0], src: imgs[0].src })
 			});
 			await markLoaded(container);
-			expect(container.querySelector('.nav-next')).not.toBeNull();
+			expect(container.querySelector('.nav-next svg.lucide-chevron-right')).not.toBeNull();
 			expect(container.querySelector('.nav-prev')).toBeNull();
 		});
 
@@ -181,7 +181,7 @@ describe('Lightbox', () => {
 				props: defaults({ sourceEl: imgs[2], src: imgs[2].src })
 			});
 			await markLoaded(container);
-			expect(container.querySelector('.nav-prev')).not.toBeNull();
+			expect(container.querySelector('.nav-prev svg.lucide-chevron-left')).not.toBeNull();
 		});
 
 		it('shows no nav buttons for a single image', async () => {

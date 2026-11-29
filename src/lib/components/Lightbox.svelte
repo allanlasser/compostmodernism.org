@@ -1,6 +1,9 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
 
+	import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left';
+	import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
+
 	interface Props {
 		src: string;
 		alt: string;
@@ -207,14 +210,14 @@
 			class="nav nav-prev"
 			aria-label="Previous image"
 			onclick={(e) => { e.stopPropagation(); navigate(-1); }}
-		>&#9664;</button>
+		><ChevronLeftIcon size={24} /></button>
 	{/if}
 	{#if hasNext}
 		<button
 			class="nav nav-next"
 			aria-label="Next image"
 			onclick={(e) => { e.stopPropagation(); navigate(1); }}
-		>&#9654;</button>
+		><ChevronRightIcon size={24} /></button>
 	{/if}
 </div>
 
@@ -320,12 +323,11 @@
 		justify-content: center;
 		border-radius: 4px;
 		cursor: pointer;
-		opacity: 0.7;
-		transition: opacity 0.15s linear;
+		transition: color 0.15s linear;
 	}
 
 	.nav:hover {
-		opacity: 1;
+		color: var(--color-ink);
 	}
 
 	.nav-prev {

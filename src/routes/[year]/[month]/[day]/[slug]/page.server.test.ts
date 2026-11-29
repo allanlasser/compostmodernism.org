@@ -6,6 +6,7 @@ vi.mock('$lib/db', () => ({
 	getPostByOldPath: vi.fn()
 }));
 
+import { shortlink } from '$lib/slug';
 import { load } from './+page.server';
 import { getPostBySlug, getPostByOldPath } from '$lib/db';
 
@@ -45,6 +46,7 @@ describe('single-post loader', () => {
 		} as never);
 		expect((result as { post: Post & { permalink: string } }).post.slug).toBe('hello');
 		expect((result as { post: { permalink: string } }).post.permalink).toBe('/2026/01/15/hello');
+		expect((result as { post: { shortlink: string } }).post.shortlink).toBe(shortlink({ id: 1 }));
 	});
 
 	it('looks the post up without opting in to drafts', async () => {

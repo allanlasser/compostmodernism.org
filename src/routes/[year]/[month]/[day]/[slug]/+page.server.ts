@@ -1,6 +1,6 @@
 import { error, redirect, type ServerLoad } from '@sveltejs/kit';
 import { getPostBySlug, getPostByOldPath } from '$lib/db';
-import { permalink } from '$lib/slug';
+import { permalink, shortlink } from '$lib/slug';
 
 export const load: ServerLoad = async ({ params }) => {
 	const slug = params.slug as string;
@@ -21,5 +21,5 @@ export const load: ServerLoad = async ({ params }) => {
 	const actual = `/${params.year}/${params.month}/${params.day}/${params.slug}`;
 	if (actual !== canonical) throw redirect(301, canonical);
 
-	return { post: { ...post, permalink: canonical } };
+	return { post: { ...post, permalink: canonical, shortlink: shortlink(post) } };
 };

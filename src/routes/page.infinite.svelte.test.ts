@@ -13,7 +13,8 @@ function item(slug: string) {
 		url: null,
 		date: Date.UTC(2026, 0, 15),
 		tags: [],
-		permalink: `/2026/01/15/${slug}`
+		permalink: `/2026/01/15/${slug}`,
+		shortlink: 'https://cmpst.org/p/x'
 	};
 }
 

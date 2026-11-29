@@ -3,6 +3,7 @@ import type { Post } from '$lib/db';
 
 vi.mock('$lib/db', () => ({ getPosts: vi.fn(), countPosts: vi.fn() }));
 
+import { shortlink } from '$lib/slug';
 import { GET } from './+server';
 import { getPosts, countPosts } from '$lib/db';
 
@@ -46,6 +47,7 @@ describe('GET /api/feed', () => {
 		const body = await res.json();
 		expect(body.posts.map((p: { slug: string }) => p.slug)).toEqual(['a', 'b']);
 		expect(body.posts[0].permalink).toBe('/2024/01/15/a');
+		expect(body.posts[0].shortlink).toBe(shortlink({ id: 1 }));
 		expect(body.nextOffset).toBe(52);
 	});
 

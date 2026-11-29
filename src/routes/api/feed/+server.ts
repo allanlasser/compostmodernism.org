@@ -1,7 +1,7 @@
 import { json, type RequestHandler } from '@sveltejs/kit';
 import { getPosts, countPosts } from '$lib/db';
 import { feedPageQuerySchema } from '$lib/schemas';
-import { permalink } from '$lib/slug';
+import { permalink, shortlink } from '$lib/slug';
 
 export const GET: RequestHandler = async ({ url }) => {
 	const parsed = feedPageQuerySchema.safeParse(Object.fromEntries(url.searchParams));
@@ -13,7 +13,7 @@ export const GET: RequestHandler = async ({ url }) => {
 	const posts = getPosts({ limit, offset });
 	const end = offset + posts.length;
 	return json({
-		posts: posts.map((p) => ({ ...p, permalink: permalink(p) })),
+		posts: posts.map((p) => ({ ...p, permalink: permalink(p), shortlink: shortlink(p) })),
 		nextOffset: end < countPosts() ? end : null
 	});
 };

@@ -16,6 +16,7 @@ interface SinglePost {
 	date: number;
 	tags: { name: string; slug: string }[];
 	permalink: string;
+	shortlink: string;
 }
 
 function post(over: Partial<SinglePost> = {}): SinglePost {
@@ -27,6 +28,7 @@ function post(over: Partial<SinglePost> = {}): SinglePost {
 		date: Date.UTC(2026, 0, 15),
 		tags: [],
 		permalink: '/2026/01/15/x',
+		shortlink: 'https://cmpst.org/p/x',
 		...over
 	};
 }
@@ -43,18 +45,18 @@ describe('single-post page', () => {
 		const { container } = render(Page, {
 			props: { data: { siteUrl: SITE, post: post({ title: 'DF', url: 'https://daringfireball.net' }) } }
 		});
-		const link = container.querySelector('.post--link h2 a') as HTMLAnchorElement;
+		const link = container.querySelector('.post--link h1 a') as HTMLAnchorElement;
 		expect(link.getAttribute('href')).toBe('https://daringfireball.net');
 		expect(link.getAttribute('target')).toBe('_blank');
 	});
 
-	it('titled post → heading without an external link', () => {
+	it('titled post → heading links to the permalink', () => {
 		const { container } = render(Page, {
 			props: { data: { siteUrl: SITE, post: post({ title: 'Hello' }) } }
 		});
-		const h2 = container.querySelector('.post--titled h2');
+		const h2 = container.querySelector('.post--titled h1');
 		expect(h2?.textContent?.trim()).toBe('Hello');
-		expect(h2?.querySelector('a')).toBeNull();
+		expect(h2?.querySelector('a')?.getAttribute('href')).toBe(post({ title: 'Hello' }).permalink);
 	});
 
 	it('plain post → no heading', () => {
@@ -69,7 +71,7 @@ describe('single-post page', () => {
 		const { container } = render(Page, {
 			props: { data: { siteUrl: SITE, post: post({ title: 'Hi' }) } }
 		});
-		expect(container.querySelector('.admin-tools')).toBeNull();
+		expect(container.querySelector('a[title="Edit"]')).toBeNull();
 	});
 
 	it('admin=true: rail includes an Edit link to /admin/posts/[slug]', () => {
@@ -77,10 +79,9 @@ describe('single-post page', () => {
 		const { container } = render(Page, {
 			props: { data: { siteUrl: SITE, post: post({ slug: 'hi', title: 'Hi' }) } }
 		});
-		const editLink = container.querySelector('.admin-tools a') as HTMLAnchorElement;
+		const editLink = container.querySelector('a[title="Edit"]') as HTMLAnchorElement;
 		expect(editLink).not.toBeNull();
 		expect(editLink.getAttribute('href')).toBe('/admin/posts/hi');
-		expect(editLink.textContent?.trim()).toBe('Edit');
 	});
 
 	it('renders social preview tags for the post', () => {

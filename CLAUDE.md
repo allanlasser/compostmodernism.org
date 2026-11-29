@@ -24,11 +24,13 @@ commit a week later is how drift starts.
 
 Triggers, by document:
 
-- **PLAN.md** — when starting a new feature, add a phase (or sub-section
-  under an existing phase) with the red→green test cycles you intend to
-  run and a checkpoint list. PLAN is your working contract before code,
-  not a retrospective. Mark checkpoints as you complete them. If the plan
-  changes mid-flight, edit the plan rather than letting it diverge silently.
+- **PLAN.md** — reserved for large features (a new subsystem, a schema
+  change, anything that crosses a SPEC design boundary). For those, add a
+  phase with the red→green test cycles you intend to run and a checkpoint
+  list, before code. Don't add a phase for smaller changes — fixes, tweaks,
+  small additive routes; the tests and the commit message are the record.
+  For a phase that does exist, mark checkpoints as you complete them, and
+  edit the plan if it changes mid-flight rather than letting it diverge.
 - **SPEC.md** — when the design intent changes (a new post type, a different
   storage boundary, a new auth path), update the relevant SPEC section before
   or alongside the implementation. SPEC answers "why is it this way"; if
@@ -61,7 +63,7 @@ to pass it, then refactor without breaking tests. PLAN.md phases are organized
 this way and the existing test files (`*.test.ts` next to each source file)
 follow the pattern. New work should too.
 
-When a phase has a checkpoint list (PLAN.md), do not begin the next phase until
+When a PLAN.md phase has a checkpoint list, do not begin the next phase until
 every box is checked.
 
 ### Incremental commits

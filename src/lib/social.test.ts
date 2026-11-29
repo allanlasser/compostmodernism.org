@@ -15,6 +15,7 @@ function post(over: Partial<Post> = {}): Post {
 		date: ts,
 		tags: [],
 		permalink: '/2026/11/10/hello',
+		shortlink: 'https://cmpst.org/p/x',
 		...over
 	};
 }

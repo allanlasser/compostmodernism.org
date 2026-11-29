@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
+	import { page } from '$app/state';
+	import PostActions from '$lib/components/PostActions.svelte';
 	import FeedItem from '$lib/components/FeedItem.svelte';
 	import SocialMeta from '$lib/components/SocialMeta.svelte';
 	import { siteSocialMeta } from '$lib/social';
@@ -13,6 +15,7 @@
 
 	let feed = $state<Post[]>(untrack(() => [...data.feed]));
 	let nextOffset = $state<number | null>(untrack(() => data.nextOffset ?? null));
+	const admin = $derived(Boolean(page.data.admin));
 	let loading = $state(false);
 	let failed = $state(false);
 	let sentinel = $state<HTMLElement | null>(null);
@@ -56,7 +59,10 @@
 
 <div class="feed">
 	{#each feed as item (item.slug)}
-		<FeedItem {item} />
+		{#snippet rail()}
+			<PostActions slug={item.slug} title={item.title} shortlink={item.shortlink} {admin} />
+		{/snippet}
+		<FeedItem {item} {rail} />
 	{/each}
 	{#if nextOffset !== null}
 		<div class="feed-more" bind:this={sentinel}>

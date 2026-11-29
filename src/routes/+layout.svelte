@@ -1,5 +1,6 @@
 <script lang="ts">
   import SignOut from '$lib/components/admin/SignOut.svelte';
+  import Pencil from '@lucide/svelte/icons/pencil';
 	import '../app.css';
 	import type { Snippet } from 'svelte';
 
@@ -19,10 +20,11 @@
 		</p>
     {#if data?.admin}
       <div class="admin-links">
-        <a href="/admin">Admin</a>
+        <a href="/admin" title="Admin"><Pencil size={14} /></a>
         <SignOut />
       </div>
     {:else}
+      <p class="subscribe-label">Subscribe</p>
       <div class="subscribe-links">
         <a href="https://buttondown.com/compostmodernism">Newsletter</a>
         <a href="/feeds/posts.xml">RSS</a>
@@ -47,7 +49,7 @@
 		display: grid;
 		grid-template-columns: 1fr var(--space-rail);
 		grid-template-areas:
-			'title .'
+			'title subscribe'
 			'byline links';
 		align-items: baseline;
 		gap: 0 var(--space-gap);
@@ -65,7 +67,7 @@
 		text-decoration-color: transparent;
 		white-space: nowrap;
 		&:hover {
-			text-decoration-color: var(--color-ink-soft);
+			text-decoration-color: var(--color-border);
 		}
 	}
 
@@ -75,10 +77,17 @@
     display: flex;
     flex-wrap: wrap;
     align-self: baseline;
+    align-items: baseline;
     gap: 1em;
     font-style: italic;
     font-size: var(--size-meta);
     color: var(--color-ink-soft);
+  }
+
+  .subscribe-label {
+    grid-area: subscribe;
+    margin: 0;
+    font-size: var(--size-meta);
   }
 
 	.byline {
@@ -116,19 +125,23 @@
 		.site-header {
 			grid-template-columns: 1fr auto;
 			grid-template-areas:
-				'title title'
+				'title subscribe'
 				'byline links';
 			column-gap: var(--space-stack);
 		}
 	}
 
-	@media (max-width: 270px) {
+	@media (max-width: 380px) {
 		.site-header {
 			grid-template-columns: 1fr;
 			grid-template-areas:
 				'title'
 				'byline'
+        'subscribe'
 				'links';
 		}
+    .subscribe-label {
+      margin-top: var(--space-stack);
+    }
 	}
 </style>

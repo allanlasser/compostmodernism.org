@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import { page } from '$app/state';
+  import PostActions from '$lib/components/PostActions.svelte';
   import FeedItem from '$lib/components/FeedItem.svelte';
   import SocialMeta from '$lib/components/SocialMeta.svelte';
   import { postSocialMeta } from '$lib/social';
@@ -19,27 +20,10 @@
 <SocialMeta meta={postSocialMeta(data.post, data.siteUrl)} />
 
 {#snippet rail()}
-{#if admin}
-  <div class="admin-tools">
-    <a href="/admin/posts/{post.slug}">Edit</a>
-  </div>
-{/if}
+<PostActions slug={post.slug} title={post.title} shortlink={post.shortlink} {admin} />
 {/snippet}
 
 <article class="post post--single">		
-  <FeedItem item={post} {rail} />
+  <FeedItem item={post} {rail} titleLevel={1} />
 </article>
 
-
-<style>
-  .admin-tools {
-    margin: var(--space-stack) 0 0;
-    display: flex;
-  }
-
-  .admin-tools a {
-    font-size: var(--size-meta);
-    color: var(--color-ink-soft);
-    font-style: italic;
-  }
-</style>

@@ -3,17 +3,24 @@
 	import Dateline from './Dateline.svelte';
 	import TagList from './TagList.svelte';
 	import Lightbox from './Lightbox.svelte';
-	import { renderMarkdown } from '$lib/markdown';
+	import ExternalLinkIcon from '@lucide/svelte/icons/external-link';
+	import { renderMarkdown, smartTitle } from '$lib/markdown';
   import type { Post } from '$lib/types';
 
 	interface Props {
 		item: Post;
     rail?: Snippet;
+		titleLevel?: 1 | 2;
 	}
 
-	let { item, rail }: Props = $props();
+	let { item, rail, titleLevel = 2 }: Props = $props();
 
 	let post = $state<Post>(untrack(() => ({ ...item, tags: [...item.tags] })));
+	let title = $derived(post.title ? smartTitle(post.title) : null);
+	let titleParts = $derived.by(() => {
+		const i = (title ?? '').lastIndexOf(' ');
+		return i < 0 ? ['', title ?? ''] : [title!.slice(0, i + 1), title!.slice(i + 1)];
+	});
 	let bodyHtml = $derived(renderMarkdown(post.body));
 
 	type LightboxState = {
@@ -64,15 +71,15 @@
       <span class="place">{post.place}</span>
     {/if}
     {#if post.title}
-      <h2>
+      <svelte:element this={`h${titleLevel}`}>
         {#if post.url}
           <a href={post.url} target="_blank" rel="noopener noreferrer">
-            {post.title} <span class="link-marker" aria-hidden="true">➻</span>
+            {titleParts[0]}<span class="link-tail">{titleParts[1]}<span class="link-marker" aria-hidden="true"><ExternalLinkIcon size="0.7em" /></span></span>
           </a>
         {:else}
-          {post.title}
+          <a href={post.permalink}>{title}</a>
         {/if}
-      </h2>
+      </svelte:element>
     {/if}
     <div
       class="body"
@@ -118,6 +125,21 @@
 		gap: var(--space-stack);
 		min-width: 0;
 	}
+
+  .content h1 {
+    font-size: 2em;
+  }
+
+  .body :global(h2),
+  .body :global(h3) {
+    margin: calc(1.5 * var(--space-stack)) 0 var(--space-stack) 0;
+    font-size: 1.25em;
+    font-weight: 400;
+  }
+
+  .body :global(h3) {
+    font-size: 1.125em;
+  }
 
 	.body :global(p) {
 		font-size: var(--size-body);
@@ -178,7 +200,7 @@
 	}
 
   .body :global(blockquote) {
-    margin: var(--space-stack) var(--space-stack) var(--space-stack) 0;
+    margin: var(--space-stack) var(--space-stack) 0 0;
     padding: 0.825em 1.125em;
     border-radius: 4px;
     background: var(--color-surface-subtle);
@@ -187,6 +209,10 @@
   .body :global(blockquote p) {
     font-size: 0.925em;
     line-height: 1.7;
+  }
+
+  .body :global(blockquote + *) {
+    margin-top: var(--space-stack);
   }
 
   .body :global(ul) {
@@ -226,16 +252,27 @@
     border-radius: 0;
   }
 
-	.post--titled h2,
-  .post--link h2 {
+	.post--titled :is(h1, h2),
+  .post--link :is(h1, h2) {
     font-family: var(--font-display);
     font-style: italic;
 		font-size: var(--size-lede);
 		line-height: 1.4;
 	}
 
+  .post--titled :is(h1),
+  .post--link :is(h1) {
+    font-size: 1.8em;
+    line-height: 1.3;
+  }
+
+	.post--link .link-tail {
+		white-space: nowrap;
+	}
+
 	.post--link .link-marker {
 		color: var(--color-ink-soft);
+		margin-inline-start: 0.3em;
 	}
 
 	.rail {

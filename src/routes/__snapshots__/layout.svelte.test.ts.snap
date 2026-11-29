@@ -29,15 +29,87 @@ exports[`root layout > matches the header snapshot for admins 1`] = `
     <a
       class="svelte-12qhfyh"
       href="/admin"
+      title="Admin"
     >
-      Admin
+      <svg
+        class="lucide-icon lucide lucide-pencil"
+        fill="none"
+        height="14"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="14"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <!---->
+        <path
+          d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+        >
+          
+        </path>
+        
+        <!---->
+        <path
+          d="m15 5 4 4"
+        >
+          
+        </path>
+        
+        <!---->
+        <!---->
+        
+        <!---->
+      </svg>
+      <!---->
     </a>
      
     <button
+      aria-label="Sign out"
       class="svelte-uvisij"
+      title="Sign out"
       type="button"
     >
-      Sign out
+      <svg
+        class="lucide-icon lucide lucide-log-out"
+        fill="none"
+        height="14"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="14"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <!---->
+        <path
+          d="m16 17 5-5-5-5"
+        >
+          
+        </path>
+        
+        <!---->
+        <path
+          d="M21 12H9"
+        >
+          
+        </path>
+        
+        <!---->
+        <path
+          d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"
+        >
+          
+        </path>
+        
+        <!---->
+        <!---->
+        
+        <!---->
+      </svg>
+      <!---->
     </button>
     <!---->
   </div>
@@ -66,6 +138,12 @@ exports[`root layout > matches the header snapshot for visitors 1`] = `
     >
       Allan Lasser
     </a>
+  </p>
+   
+  <p
+    class="subscribe-label svelte-12qhfyh"
+  >
+    Subscribe
   </p>
    
   <div
