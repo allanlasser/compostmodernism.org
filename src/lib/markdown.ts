@@ -19,6 +19,10 @@ marked.use({
 	}
 });
 
+export function smartTitle(title: string): string {
+	return smartquotes.string(title);
+}
+
 export function renderMarkdown(body: string): string {
 	if (!body) return '';
 	// marked returns string | Promise<string>; we use the sync parser to keep

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { renderMarkdown } from './markdown';
+import { renderMarkdown, smartTitle } from './markdown';
 
 describe('renderMarkdown', () => {
 	it('wraps plain text in a paragraph', () => {
@@ -66,5 +66,11 @@ describe('renderMarkdown', () => {
 			const html = renderMarkdown('![alt](https://example.com/image.webp)');
 			expect(html).toMatch(/src="https:\/\/example\.com\/image\.webp"/);
 		});
+	});
+});
+
+describe('smartTitle', () => {
+	it('curls quotes and apostrophes', () => {
+		expect(smartTitle(`"Don't" panic`)).toBe('\u201cDon\u2019t\u201d panic');
 	});
 });

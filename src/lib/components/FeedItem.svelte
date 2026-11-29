@@ -4,7 +4,7 @@
 	import TagList from './TagList.svelte';
 	import Lightbox from './Lightbox.svelte';
 	import ExternalLinkIcon from '@lucide/svelte/icons/external-link';
-	import { renderMarkdown } from '$lib/markdown';
+	import { renderMarkdown, smartTitle } from '$lib/markdown';
   import type { Post } from '$lib/types';
 
 	interface Props {
@@ -15,6 +15,7 @@
 	let { item, rail }: Props = $props();
 
 	let post = $state<Post>(untrack(() => ({ ...item, tags: [...item.tags] })));
+	let title = $derived(post.title ? smartTitle(post.title) : null);
 	let bodyHtml = $derived(renderMarkdown(post.body));
 
 	type LightboxState = {
@@ -68,10 +69,10 @@
       <h2>
         {#if post.url}
           <a href={post.url} target="_blank" rel="noopener noreferrer">
-            {post.title}<span class="link-marker" aria-hidden="true"><ExternalLinkIcon size="0.7em" /></span>
+            {title}<span class="link-marker" aria-hidden="true"><ExternalLinkIcon size="0.7em" /></span>
           </a>
         {:else}
-          <a href={post.permalink}>{post.title}</a>
+          <a href={post.permalink}>{title}</a>
         {/if}
       </h2>
     {/if}

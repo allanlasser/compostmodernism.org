@@ -35,6 +35,13 @@ describe('FeedItem', () => {
 		expect(link.querySelector('.link-marker svg.lucide-external-link')).not.toBeNull();
 	});
 
+	it('titles use smart quotes', () => {
+		const { container } = render(FeedItem, {
+			props: { item: item({ title: "Don't panic" }) }
+		});
+		expect(container.querySelector('h2')?.textContent?.trim()).toBe('Don\u2019t panic');
+	});
+
 	it('titled post: heading links to the permalink', () => {
 		const { container } = render(FeedItem, {
 			props: { item: item({ title: 'Hello', url: null }) }
