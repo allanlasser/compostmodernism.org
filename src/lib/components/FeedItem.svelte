@@ -120,6 +120,17 @@
 		min-width: 0;
 	}
 
+  .body :global(h2),
+  .body :global(h3) {
+    margin: calc(1.5 * var(--space-stack)) 0 var(--space-stack) 0;
+    font-size: 1.25em;
+    font-weight: 400;
+  }
+
+  .body :global(h3) {
+    font-size: 1.125em;
+	}
+
 	.body :global(p) {
 		font-size: var(--size-body);
 		line-height: var(--leading-body);
@@ -179,7 +190,7 @@
 	}
 
   .body :global(blockquote) {
-    margin: var(--space-stack) var(--space-stack) var(--space-stack) 0;
+    margin: var(--space-stack) var(--space-stack) 0 0;
     padding: 0.825em 1.125em;
     border-radius: 4px;
     background: var(--color-surface-subtle);
@@ -188,6 +199,10 @@
   .body :global(blockquote p) {
     font-size: 0.925em;
     line-height: 1.7;
+  }
+
+  .body :global(blockquote + *) {
+    margin-top: var(--space-stack);
   }
 
   .body :global(ul) {

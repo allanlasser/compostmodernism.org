@@ -42,12 +42,12 @@
 	--font-display: 'Gentium Plus', 'Gentium Basic', Georgia, serif;
 
 	--size-body: 16px;
-	--size-lede: 20px;
+	--size-lede: 24px;
 	--size-meta: 14px;
 	--size-title: 24px;
 
 	--leading-body: 26px;
-	--leading-lede: 31px;
+	--leading-lede: 30px;
 
 	@media (max-width: 640px) {
 		--size-body: 18px;
