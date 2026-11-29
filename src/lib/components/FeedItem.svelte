@@ -10,9 +10,10 @@
 	interface Props {
 		item: Post;
     rail?: Snippet;
+		titleLevel?: 1 | 2;
 	}
 
-	let { item, rail }: Props = $props();
+	let { item, rail, titleLevel = 2 }: Props = $props();
 
 	let post = $state<Post>(untrack(() => ({ ...item, tags: [...item.tags] })));
 	let title = $derived(post.title ? smartTitle(post.title) : null);
@@ -66,7 +67,7 @@
       <span class="place">{post.place}</span>
     {/if}
     {#if post.title}
-      <h2>
+      <svelte:element this={`h${titleLevel}`}>
         {#if post.url}
           <a href={post.url} target="_blank" rel="noopener noreferrer">
             {title}<span class="link-marker" aria-hidden="true"><ExternalLinkIcon size="0.7em" /></span>
@@ -74,7 +75,7 @@
         {:else}
           <a href={post.permalink}>{title}</a>
         {/if}
-      </h2>
+      </svelte:element>
     {/if}
     <div
       class="body"
@@ -121,6 +122,10 @@
 		min-width: 0;
 	}
 
+  .content h1 {
+    font-size: 2em;
+  }
+
   .body :global(h2),
   .body :global(h3) {
     margin: calc(1.5 * var(--space-stack)) 0 var(--space-stack) 0;
@@ -130,7 +135,7 @@
 
   .body :global(h3) {
     font-size: 1.125em;
-	}
+  }
 
 	.body :global(p) {
 		font-size: var(--size-body);
@@ -243,13 +248,19 @@
     border-radius: 0;
   }
 
-	.post--titled h2,
-  .post--link h2 {
+	.post--titled :is(h1, h2),
+  .post--link :is(h1, h2) {
     font-family: var(--font-display);
     font-style: italic;
 		font-size: var(--size-lede);
 		line-height: 1.4;
 	}
+
+  .post--titled :is(h1),
+  .post--link :is(h1) {
+    font-size: 1.8em;
+    line-height: 1.3;
+  }
 
 	.post--link .link-marker {
 		color: var(--color-ink-soft);

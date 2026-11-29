@@ -27,7 +27,7 @@
 {/snippet}
 
 <article class="post post--single">		
-  <FeedItem item={post} {rail} />
+  <FeedItem item={post} {rail} titleLevel={1} />
 </article>
 
 

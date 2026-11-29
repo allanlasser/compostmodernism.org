@@ -43,7 +43,7 @@ describe('single-post page', () => {
 		const { container } = render(Page, {
 			props: { data: { siteUrl: SITE, post: post({ title: 'DF', url: 'https://daringfireball.net' }) } }
 		});
-		const link = container.querySelector('.post--link h2 a') as HTMLAnchorElement;
+		const link = container.querySelector('.post--link h1 a') as HTMLAnchorElement;
 		expect(link.getAttribute('href')).toBe('https://daringfireball.net');
 		expect(link.getAttribute('target')).toBe('_blank');
 	});
@@ -52,7 +52,7 @@ describe('single-post page', () => {
 		const { container } = render(Page, {
 			props: { data: { siteUrl: SITE, post: post({ title: 'Hello' }) } }
 		});
-		const h2 = container.querySelector('.post--titled h2');
+		const h2 = container.querySelector('.post--titled h1');
 		expect(h2?.textContent?.trim()).toBe('Hello');
 		expect(h2?.querySelector('a')?.getAttribute('href')).toBe(post({ title: 'Hello' }).permalink);
 	});

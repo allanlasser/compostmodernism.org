@@ -35,6 +35,16 @@ describe('FeedItem', () => {
 		expect(link.querySelector('.link-marker svg.lucide-external-link')).not.toBeNull();
 	});
 
+	it('title renders as h2 by default and h1 when titleLevel is 1', () => {
+		const feed = render(FeedItem, { props: { item: item() } });
+		expect(feed.container.querySelector('h2')).not.toBeNull();
+		expect(feed.container.querySelector('h1')).toBeNull();
+		cleanup();
+		const single = render(FeedItem, { props: { item: item(), titleLevel: 1 } });
+		expect(single.container.querySelector('h1')?.textContent?.trim()).toBe('Hello');
+		expect(single.container.querySelector('h2')).toBeNull();
+	});
+
 	it('titles use smart quotes', () => {
 		const { container } = render(FeedItem, {
 			props: { item: item({ title: "Don't panic" }) }
