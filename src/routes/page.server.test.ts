@@ -3,6 +3,7 @@ import type { Post } from '$lib/db';
 
 vi.mock('$lib/db', () => ({ getPosts: vi.fn(), countPosts: vi.fn() }));
 
+import { shortlink } from '$lib/slug';
 import { load } from './+page.server';
 import { getPosts, countPosts } from '$lib/db';
 
@@ -37,6 +38,7 @@ describe('feed loader', () => {
 		mockGetPosts.mockReturnValue([makePost()]);
 		const result = (await load({} as never)) as { feed: { slug: string; permalink: string }[] };
 		expect(result.feed[0].permalink).toBe('/2026/01/15/hello-world');
+		expect((result.feed[0] as { shortlink?: string }).shortlink).toBe(shortlink({ id: 1 }));
 	});
 
 	it('preserves order from getPosts (reverse chronological)', async () => {

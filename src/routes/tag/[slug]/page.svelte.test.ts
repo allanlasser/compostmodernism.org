@@ -17,6 +17,7 @@ function feedItem(over: Partial<{ slug: string; body: string; title: string | nu
 		date: ts,
 		tags: [],
 		permalink: '/2026/01/15/a',
+		shortlink: 'https://cmpst.org/p/x',
 		...over
 	};
 }

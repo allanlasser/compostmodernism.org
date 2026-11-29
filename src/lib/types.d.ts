@@ -12,6 +12,7 @@ export interface Post {
   tags: Tag[];
   place?: string | null;
   permalink: string;
+  shortlink: string;
 }
 
 export interface Image {

@@ -1,6 +1,6 @@
 import { error, type ServerLoad } from '@sveltejs/kit';
 import { getPostsByTag } from '$lib/db';
-import { permalink } from '$lib/slug';
+import { permalink, shortlink } from '$lib/slug';
 
 export const load: ServerLoad = async ({ params }) => {
 	const posts = getPostsByTag(params.slug as string);
@@ -8,6 +8,6 @@ export const load: ServerLoad = async ({ params }) => {
 
 	return {
 		tag: params.slug,
-		feed: posts.map((p) => ({ ...p, permalink: permalink(p) }))
+		feed: posts.map((p) => ({ ...p, permalink: permalink(p), shortlink: shortlink(p) }))
 	};
 };

@@ -19,6 +19,7 @@ function item(over: Partial<Post> = {}): Post {
 		date: Date.UTC(2026, 0, 15),
 		tags: [{ name: 'food', slug: 'food' }],
 		permalink: '/2026/01/15/hello',
+		shortlink: 'https://cmpst.org/p/x',
 		...over
 	};
 }

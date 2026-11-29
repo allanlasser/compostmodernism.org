@@ -16,6 +16,7 @@ interface SinglePost {
 	date: number;
 	tags: { name: string; slug: string }[];
 	permalink: string;
+	shortlink: string;
 }
 
 function post(over: Partial<SinglePost> = {}): SinglePost {
@@ -27,6 +28,7 @@ function post(over: Partial<SinglePost> = {}): SinglePost {
 		date: Date.UTC(2026, 0, 15),
 		tags: [],
 		permalink: '/2026/01/15/x',
+		shortlink: 'https://cmpst.org/p/x',
 		...over
 	};
 }
@@ -69,7 +71,7 @@ describe('single-post page', () => {
 		const { container } = render(Page, {
 			props: { data: { siteUrl: SITE, post: post({ title: 'Hi' }) } }
 		});
-		expect(container.querySelector('.admin-tools')).toBeNull();
+		expect(container.querySelector('a[title="Edit"]')).toBeNull();
 	});
 
 	it('admin=true: rail includes an Edit link to /admin/posts/[slug]', () => {
@@ -77,10 +79,9 @@ describe('single-post page', () => {
 		const { container } = render(Page, {
 			props: { data: { siteUrl: SITE, post: post({ slug: 'hi', title: 'Hi' }) } }
 		});
-		const editLink = container.querySelector('.admin-tools a') as HTMLAnchorElement;
+		const editLink = container.querySelector('a[title="Edit"]') as HTMLAnchorElement;
 		expect(editLink).not.toBeNull();
 		expect(editLink.getAttribute('href')).toBe('/admin/posts/hi');
-		expect(editLink.textContent?.trim()).toBe('Edit');
 	});
 
 	it('renders social preview tags for the post', () => {
